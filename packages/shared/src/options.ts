@@ -96,6 +96,7 @@ export type TTSProviderConfig =
   | { kind: 'piper'; modelPath?: string; binaryPath?: string }
   | { kind: 'openai'; apiKey?: string; model?: string; voice?: string }
   | { kind: 'elevenlabs'; apiKey?: string; voiceId?: string }
+  | { kind: 'gemini'; apiKey?: string; model?: string; voice?: string }
   | { kind: 'stub'; msPerChar?: number; frequency?: number };
 
 export type ProgressEvent =
