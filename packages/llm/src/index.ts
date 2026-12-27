@@ -4,6 +4,7 @@ export * from './ground.js';
 export * from './parse.js';
 export * from './schema.js';
 export * from './anthropic.js';
+export * from './gemini.js';
 export * from './openai.js';
 export * from './ollama.js';
 export * from './stub.js';
