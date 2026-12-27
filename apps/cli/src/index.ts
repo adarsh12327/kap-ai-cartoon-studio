@@ -15,7 +15,7 @@ interface CliFlags {
   voice?: string;
   llm?: 'anthropic' | 'openai' | 'ollama' | 'stub';
   llmModel?: string;
-  tts?: 'piper' | 'openai' | 'elevenlabs' | 'stub';
+  tts?: 'piper' | 'openai' | 'elevenlabs' | 'gemini' | 'stub';
   ttsModel?: string;
   ttsVoice?: string;
   workDir?: string;
@@ -68,7 +68,7 @@ program
   .option('--voice <id>', 'Voice id (provider-specific)')
   .option('--llm <kind>', 'LLM provider: anthropic | openai | ollama | stub')
   .option('--llm-model <id>', 'LLM model id')
-  .option('--tts <kind>', 'TTS provider: piper | openai | elevenlabs | stub')
+  .option('--tts <kind>', 'TTS provider: piper | openai | elevenlabs | gemini | stub')
   .option('--tts-model <id>', 'TTS model id')
   .option('--tts-voice <id>', 'TTS voice id')
   .option('--work-dir <path>', 'Working dir (kept around if set)')
@@ -357,6 +357,13 @@ function buildTTSConfig(flags: CliFlags): TTSProviderConfig {
     };
   }
   if (kind === 'stub') return { kind: 'stub' };
+  if (kind === 'gemini') {
+    return {
+      kind: 'gemini',
+      ...(flags.ttsModel ? { model: flags.ttsModel } : {}),
+      ...(flags.ttsVoice ? { voice: flags.ttsVoice } : {}),
+    };
+  }
   return { kind: 'elevenlabs', ...(flags.ttsVoice ? { voiceId: flags.ttsVoice } : {}) };
 }
 
