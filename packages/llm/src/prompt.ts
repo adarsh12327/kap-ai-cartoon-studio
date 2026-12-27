@@ -184,6 +184,15 @@ You are now writing a SHORT, not a lecture. Override the rules above where they 
 - Prefer one generated 'image' or a clean 'svg' motif per scene over many tiny hand-drawn parts.
 - End on a punchy takeaway or a question that invites a reply/follow.
 
+For a colorful 2D CARTOON EXPLAINER (not a plain whiteboard):
+- Use a vivid solid or gradient-like background color such as purple, blue, orange, or yellow; use strong contrast and thick dark outlines.
+- Prefer large, friendly, expressive cartoon characters built as custom inline SVG. Keep the same character design, outfit, hair, and colors in every scene.
+- Use one main character/action per scene, plus 1-2 supporting props. Make the character large and readable on a phone.
+- Put the headline in a bold, high-contrast text element near the top; keep text short (2-5 words).
+- For custom SVG, use a valid <svg viewBox="0 0 600 600"> with simple paths, circles, rounded rectangles, and flat bright fills. Do not include scripts, external images, or fonts.
+- If the topic is business/marketing, use recognizable props (shopfront, customers, signboard, product, coins, phone) and clear visual storytelling.
+- Do not use the default hand-drawn whiteboard look for this format. Aim for polished social-media cartoon motion graphics.
+
 Produce the vertical short now.`;
 
 export type ScriptFormat = 'explainer' | 'short' | 'cinematic';
