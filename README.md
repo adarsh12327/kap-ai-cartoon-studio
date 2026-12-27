@@ -457,14 +457,14 @@ Thank you to everyone who maintains these projects.
 
 ### Gemini Hindi narration (KAP AI Cartoon Studio)
 
-This fork adds a Gemini TTS adapter using the Gemini API. Set `GEMINI_API_KEY`
+This fork adds Gemini Flash script generation and Gemini TTS using the Gemini API. Set `GEMINI_API_KEY`
 from Google AI Studio in the root `.env` file (never commit the real key).
-The default model is `gemini-3.8-flash-tts` and the default voice is `Charon`.
-Both can be changed with `GEMINI_TTS_MODEL` and `GEMINI_TTS_VOICE`.
+The default script model is `gemini-3.8-flash`; the default TTS model is `gemini-3.8-flash-tts` and the default voice is `Charon`.
+They can be changed with `GEMINI_MODEL`, `GEMINI_TTS_MODEL`, and `GEMINI_TTS_VOICE`.
 
 ```bash
 pnpm --filter chalkboard start generate "छोटे बिजनेस में ग्राहक कैसे बढ़ाएं" \
-  --short --lang hi --tts gemini --llm ollama -o out/kahani.mp4
+  --short --lang hi --tts gemini --llm gemini --no-images -o out/kahani.mp4
 ```
 
 Gemini TTS is a hosted API, not an offline model. Google AI Studio/API free-tier
