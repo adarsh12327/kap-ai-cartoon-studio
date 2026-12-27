@@ -13,7 +13,7 @@ interface CliFlags {
   lang: string;
   aspect: '16:9' | '9:16' | '1:1';
   voice?: string;
-  llm?: 'anthropic' | 'openai' | 'ollama' | 'stub';
+  llm?: 'gemini' | 'anthropic' | 'openai' | 'ollama' | 'stub';
   llmModel?: string;
   tts?: 'piper' | 'openai' | 'elevenlabs' | 'gemini' | 'stub';
   ttsModel?: string;
@@ -66,7 +66,7 @@ program
     'Dub into multiple languages, comma-separated (e.g. en,hi,es) → one mp4 per language',
   )
   .option('--voice <id>', 'Voice id (provider-specific)')
-  .option('--llm <kind>', 'LLM provider: anthropic | openai | ollama | stub')
+  .option('--llm <kind>', 'LLM provider: gemini | anthropic | openai | ollama | stub')
   .option('--llm-model <id>', 'LLM model id')
   .option('--tts <kind>', 'TTS provider: piper | openai | elevenlabs | gemini | stub')
   .option('--tts-model <id>', 'TTS model id')
@@ -334,6 +334,9 @@ function parseSelfCorrect(value: string | boolean): boolean | number {
 
 function buildLLMConfig(flags: CliFlags): LLMProviderConfig {
   const kind = flags.llm!;
+  if (kind === 'gemini') {
+    return { kind: 'gemini', ...(flags.llmModel ? { model: flags.llmModel } : {}) };
+  }
   if (kind === 'anthropic') {
     return { kind: 'anthropic', ...(flags.llmModel ? { model: flags.llmModel } : {}) };
   }
