@@ -1,5 +1,6 @@
 import type { LLMProviderConfig } from '@chalkboard/shared';
 import { AnthropicProvider } from './anthropic.js';
+import { GeminiProvider } from './gemini.js';
 import { OllamaProvider } from './ollama.js';
 import { OpenAIProvider } from './openai.js';
 import type { LLMProvider } from './provider.js';
@@ -8,6 +9,11 @@ import { StubLLMProvider } from './stub.js';
 export function resolveLLMProvider(config: LLMProviderConfig | undefined): LLMProvider {
   const c = config ?? defaultConfigFromEnv();
   switch (c.kind) {
+    case 'gemini':
+      return new GeminiProvider({
+        ...(c.apiKey ? { apiKey: c.apiKey } : {}),
+        ...(c.model ? { model: c.model } : {}),
+      });
     case 'anthropic':
       return new AnthropicProvider({
         ...(c.apiKey ? { apiKey: c.apiKey } : {}),
@@ -31,6 +37,7 @@ export function resolveLLMProvider(config: LLMProviderConfig | undefined): LLMPr
 
 function defaultConfigFromEnv(): LLMProviderConfig {
   if (process.env['CHALKBOARD_LLM'] === 'stub') return { kind: 'stub' };
+  if (process.env['GEMINI_API_KEY']) return { kind: 'gemini' };
   if (process.env['ANTHROPIC_API_KEY']) return { kind: 'anthropic' };
   if (process.env['OPENAI_API_KEY']) return { kind: 'openai' };
   return { kind: 'ollama' };
