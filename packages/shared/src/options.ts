@@ -87,6 +87,7 @@ export interface GenerateOptions {
 }
 
 export type LLMProviderConfig =
+  | { kind: 'gemini'; apiKey?: string; model?: string }
   | { kind: 'anthropic'; apiKey?: string; model?: string }
   | { kind: 'openai'; apiKey?: string; model?: string; baseURL?: string }
   | { kind: 'ollama'; baseURL?: string; model?: string }
